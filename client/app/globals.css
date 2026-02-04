@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;
+  --color-secondary: #a855f7;
+  --color-accent: #ec4899;
+
+  /* Use CSS Variables for dynamic theme */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  /* Light Mode Defaults */
+  --background: #f8fafc;
+  /* Slate 50 */
+  --surface: #ffffff;
+  --foreground: #0f172a;
+  /* Slate 900 */
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(0, 0, 0, 0.05);
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Mode Overrides */
+  --background: #0f172a;
+  /* Slate 900 */
+  --surface: #1e293b;
+  /* Slate 800 */
+  --foreground: #ffffff;
+
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --input-bg: rgba(255, 255, 255, 0.05);
+
+  color-scheme: dark;
+}
+
+@layer utilities {
+  .glass {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+}
+
+body {
+  @apply bg-background text-foreground min-h-screen transition-colors duration-300;
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-lg p-3 focus:outline-none focus:border-primary transition text-foreground;
+    background-color: var(--input-bg);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Select option fix */
+  select option {
+    @apply bg-surface text-foreground;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}

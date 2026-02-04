@@ -1,0 +1,13 @@
+{
+    "name": "tathagat-study-centre",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "npx concurrently \"npm run server\" \"npm run client\"",
+        "server": "npm run dev --prefix server",
+        "client": "npm run dev --prefix client",
+        "install-all": "npm install && npm install --prefix client && npm install --prefix server"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
