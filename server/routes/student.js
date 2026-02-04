@@ -39,8 +39,21 @@ router.get('/quizzes', auth, async (req, res) => {
         const quizzes = await Quiz.find({
             $or: [{ targetBatch: user.batch }, { targetBatch: { $in: [user.batch, 'All Batches'] } }, { isPublic: true }],
             isActive: { $ne: false }
-        }).select('-questions.correctOption').populate('createdBy', 'name');
-        res.json(quizzes);
+        }).populate('createdBy', 'name');
+
+        // Manual sanitization to ensure correctOption is never sent
+        const safeQuizzes = quizzes.map(quiz => {
+            const quizObj = quiz.toObject();
+            if (quizObj.questions) {
+                quizObj.questions = quizObj.questions.map(q => {
+                    const { correctOption, ...rest } = q;
+                    return rest;
+                });
+            }
+            return quizObj;
+        });
+
+        res.json(safeQuizzes);
     } catch (err) {
         console.error(err.message);
         res.status(500).send('Server Error');
